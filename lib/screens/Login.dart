@@ -1,168 +1,145 @@
 import 'package:flutter/material.dart';
 import 'package:smart_water_application/screens/Create_Account.dart';
-import 'package:smart_water_application/screens/Home_page.dart';
+import 'package:smart_water_application/screens/Home.dart';
 
-class LoginPage extends StatefulWidget {
-  LoginPage({super.key});
+class Login extends StatefulWidget {
+  Login({super.key});
 
   @override
-  State<LoginPage> createState() => _LoginPageState();
+  State<Login> createState() => _LoginPageState();
 }
 
-class _LoginPageState extends State<LoginPage> {
+class _LoginPageState extends State<Login> {
   final formKey = GlobalKey<FormState>();
-  final SmartcardController = TextEditingController();
+  final usernameController = TextEditingController();
   final passwordController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.lightBlue,
-        title: Center(
-          child: Text(
-            "Welcome Smart Water",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 28,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-        ),
-      ),
-      body: Container(
-        color: Colors.white10,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Center(
-            child: Form(
-              key: formKey,
+      body: Stack(
+        children: [
+          Container(color: Colors.black38),
+          SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 80),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  SizedBox(height: 30),
-                  CircleAvatar(
-                    radius: 80,
-                    backgroundImage: AssetImage("assets/images.png"),
-                  ),
-                  SizedBox(height: 10),
                   Text(
-                    "login",
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                  ),
-                  SizedBox(height: 15),
-                  TextFormField(
-                    controller: SmartcardController,
-                    decoration: InputDecoration(
-                      labelText: "Smart card",
-                      hintText: 'Smart card',
-                      iconColor: Colors.blue,
-                      contentPadding: EdgeInsets.symmetric(
-                        vertical: 20,
-                        horizontal: 16,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
+                    "Welcome  Form Application",
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      fontStyle: FontStyle.italic,
                     ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return "من فضلك ادخل رقم الكرت   ";
-                      }
-                      final emailRegex = RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
-                      if (!emailRegex.hasMatch(value)) {
-                        return "رقم الكرت غير صحيح";
-                      }
-                      return null;
-                    },
                   ),
-                  SizedBox(height: 15),
-                  //  prefixIcon: Icon(Icons.lock),
-                  TextFormField(
-                    controller: passwordController,
-                    decoration: InputDecoration(
-                      labelText: "Enter Password",
-                      hintText: 'Password',
-                      iconColor: Colors.blue,
-                      contentPadding: EdgeInsets.symmetric(
-                        vertical: 20,
-                        horizontal: 16,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    ),
-                    obscureText: true,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return "من فضلك أدخل كلمة المرور";
-                      }
-                      if (value.length < 6) {
-                        return "كلمة المرور يجب أن تكون على الأقل 6 أحرف";
-                      }
-                      return null;
-                    },
-                  ),
-                  Text("اذا لم يكون لديك الكرت الذكي ف يمكنك انشاء "),
-                  SizedBox(height: 15),
-                  Center(
-                    child: ElevatedButton(
-                      onPressed: () {
-                        if (formKey.currentState!.validate()) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                " تم التحقق بنجاح",
-                                style: TextStyle(color: Colors.white),
-                              ),
-                            ),
-                          );
-                        }
-                      },
-
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) {
-                                return Home_Page();
-                              },
-                            ),
-                          );
-                        },
-                        child: Text(
-                          "ٍSend",
-                          style: TextStyle(color: Colors.black),
+                  SizedBox(height: 50),
+                  Form(
+                    key: formKey,
+                    child: Column(
+                      children: [
+                        CircleAvatar(
+                          radius: 120,
+                          backgroundImage: AssetImage("assets/images.png"),
                         ),
-                      ),
-                    ),
-                  ),
-
-                  SizedBox(height: 15),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) {
-                            return CreateAccount();
+                        SizedBox(height: 20),
+                        TextFormField(
+                          controller: usernameController,
+                          style: TextStyle(color: Colors.white),
+                          decoration: InputDecoration(
+                            hintText: "Username",
+                            hintStyle: TextStyle(color: Colors.white70),
+                            prefixIcon: Icon(Icons.person, color: Colors.white),
+                            filled: true,
+                            fillColor: Colors.black54,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(30),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "Please enter username";
+                            }
+                            return null;
                           },
                         ),
-                      );
-                    },
-                    child: Text(
-                      "Create New Account",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.blue,
-                        fontWeight: FontWeight.normal,
-                      ),
+                        SizedBox(height: 20),
+                        TextFormField(
+                          controller: passwordController,
+                          obscureText: true,
+                          style: TextStyle(color: Colors.white),
+                          decoration: InputDecoration(
+                            hintText: "Password",
+                            hintStyle: TextStyle(color: Colors.white70),
+                            prefixIcon: Icon(Icons.lock, color: Colors.white),
+                            filled: true,
+                            fillColor: Colors.black54,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(30),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "Please enter password";
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: 30),
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red,
+                            padding: EdgeInsets.symmetric(
+                              vertical: 15,
+                              horizontal: 80,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                          ),
+                          onPressed: () {
+                            if (formKey.currentState!.validate()) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (context) => Home()),
+                              );
+                            }
+                          },
+                          child: Text(
+                            "Login",
+                            style: TextStyle(fontSize: 20, color: Colors.white),
+                          ),
+                        ),
+                        SizedBox(height: 20),
+                        TextButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => CreateAccount(),
+                              ),
+                            );
+                          },
+                          child: Text(
+                            "Don't have an account? Sign Up",
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 22,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
